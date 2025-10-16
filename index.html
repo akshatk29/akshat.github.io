@@ -10,35 +10,74 @@
             margin: 20px;
             line-height: 1.6;
             text-align: center;
+            background-color: #d7d7d7; /* Light gray background */
+
         }
         h1 {
             color: #000000;
-            font-size: 36px;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #59605a;
+            font-size: 20px;
+            margin-top: -35px;    /* Add negative margin to pull h2 closer */
+            margin-bottom: 20px;
         }
         hr {
             border: 0;
             height: 1px;
             background-color: #ccc;
-            margin: 20px 0;
+            margin: 30px 0;
         }
-        a {
-            color: #4800ff;
+        p {
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+        
+        /* Style for inline text links */
+        .inline-link {
+            color: #0000FF;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        /* Style for navigation/button links */
+        .nav-link {
+            color: #ff4800;
             text-decoration: none;
             margin: 0 10px;
+            font-weight: bold;
         }
-        a:hover {
+        
+        .inline-link:hover {
             text-decoration: underline;
+        }
+        
+        .nav-link:hover {
+            text-decoration: underline;
+            color: #ff0000;
         }
     </style>
 </head>
 <body>
     <h1 style="text-align: center;"> Akshat Kumar</h1>
+    <!-- <h2>(Pronounced: /æk.ʃæt kuː.mɑːɹ/)</h2> -->
+    <h2>(he/him/his) </h2>
 
-    <hr>
-    <p> I am currently an Honours Economics student at the Vancouver School of Economics, UBC graduating in May 2026</p>
-    <p> Email: akshat[dot]kumar[at]ubc[dot]ca </p>
-
-    <a href="docs/resume.pdf" class="resume-button" target="_blank">Resume</a>  <a href="https://www.linkedin.com/in/kakshat/" target="_blank">LinkedIn</a>
-
+    <p> I am an Honours Economics student at the Vancouver School of Economics, UBC graduating in May 2026.</p>
+    <p> 
+        I currently work as a Research Assistant for 
+        <a href="https://www.rjuhasz.com/" class="inline-link" target="_blank">Réka Juhász</a> 
+        at the <a href="https://www.industrialpolicygroup.com/" class="inline-link" target="_blank">Industrial Policy Group</a>.</p>
+    <br>
+    <p> Email: akshat.kumar[at]ubc.ca </p>
+    <br>
+    <div>
+        <a href="docs/resume.pdf" class="nav-link" target="_blank">Resume</a>
+        <a href="https://www.linkedin.com/in/kakshat/" class="nav-link" target="_blank">LinkedIn</a>
+        <a href="https://github.com/akshatk29" class="nav-link" target="_blank">GitHub</a>
+    </div>
 </body>
 </html>
