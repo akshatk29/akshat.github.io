@@ -3,81 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Open every link in a new tab by default -->
+    <base target="_blank">
     <title>Akshat Kumar</title>
     <style>
-        body {
-            font-family: 'Times New Roman', Times;
-            margin: 20px;
-            line-height: 1.6;
-            text-align: center;
-            background-color: #d7d7d7; /* Light gray background */
+        :root {
+            /* ===============================================================
+               THEME — change this ONE color to recolor the whole site.
+               Everything else is derived from it automatically below.
+               =============================================================== */
+            --theme: #1a4fa0;
+            /* --theme: #cb4218; */
 
+
+            /* Derived from --theme (usually no need to touch) */
+            --theme-muted: color-mix(in srgb, var(--theme) 60%, #777);    /* softened: pronouns, contact */
+            --theme-soft:  color-mix(in srgb, var(--theme) 25%, #ffffff); /* light tint: toggle accent  */
+
+            /* Neutral palette (not tied to the theme color) */
+            --text: #222;
+            --muted: #666;
+            --accent: #b5121b;
+            --rule: #ddd;
         }
-        h1 {
-            color: #000000;
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-        h2 {
-            color: #59605a;
-            font-size: 20px;
-            margin-top: -35px;    /* Add negative margin to pull h2 closer */
-            margin-bottom: 20px;
-        }
-        hr {
-            border: 0;
-            height: 1px;
-            background-color: #ccc;
-            margin: 30px 0;
-        }
-        p {
-            margin-bottom: 0px;
-            margin-top: 0px;
-        }
-        
-        /* Style for inline text links */
-        .inline-link {
-            color: #0000FF;
-            text-decoration: none;
-            font-weight: bold;
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background-color: #ffffff;
+            line-height: 1.6;
             margin: 0;
         }
-        
-        /* Style for navigation/button links */
-        .nav-link {
-            color: #ff4800;
+        a {
+            color: var(--theme);
             text-decoration: none;
-            margin: 0 10px;
-            font-weight: bold;
         }
-        
-        .inline-link:hover {
+        a:hover {
             text-decoration: underline;
         }
-        
-        .nav-link:hover {
-            text-decoration: underline;
-            color: #ff0000;
+
+        /* Two-column page wrapper */
+        .page {
+            display: flex;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        /* ---------- Left sidebar ---------- */
+        .sidebar {
+            flex: 0 0 270px;
+            text-align: center;
+        }
+        .sidebar .photo {
+            width: 170px;
+            border-radius: 4px;
+            height: auto;
+            background: #e8e8e8;   /* placeholder fill if no image */
+            display: block;
+            margin: 0 auto 14px;
+        }
+        .sidebar .name {
+            display: block;
+            color: var(--theme);
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 0 0 10px;
+        }
+        .sidebar .pronouns {
+            display: block;
+            color: var(--theme-muted);   /* (2) pronouns — muted derivative */
+            font-size: 15px;
+            margin: -16px 0 16px;  /* tuck under the name, add space before the photo */
+        }
+        .sidebar .affiliation {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 0 0 14px;
+        }
+        .sidebar .contact {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .sidebar .contact a { display: inline-block; color: var(--theme-muted); }  /* (3) contact — muted derivative */
+
+        /* ---------- Main column ---------- */
+        .main {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        /* Pipe-delimited navigation */
+        .nav {
+            font-size: 15px;
+            margin: 0 0 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav a { font-weight: 600; }
+        .nav .sep { color: #bbb; margin: 0 10px; }
+
+        /* Section headings */
+        .main h2 {
+            font-size: 18px;
+            text-transform: uppercase;
+            color: var(--theme);
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 6px;
+            margin: 36px 0 18px;
+        }
+
+        /* Publication / paper entries */
+        .pub { margin-bottom: 26px; }
+        .pub .title { font-weight: 600; }
+        .pub .venue { font-style: italic; color: var(--muted); }
+        .pub .authors { color: var(--text); }
+        .pub .award { font-style: italic; color: var(--accent); }
+        .pub .links {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .pub .links a { margin-right: 14px; font-weight: 600; color: var(--theme); }  /* (4) pub links — main theme color */
+
+        /* Expandable blocks (abstract / bibtex) */
+        details.toggle { margin-top: 6px; }
+        details.toggle > summary {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--theme);   /* (6) abstract button — main theme color */
+            cursor: pointer;
+            list-style: none;
+            display: inline-block;
+        }
+        details.toggle > summary::-webkit-details-marker { display: none; }
+        details.toggle > summary:hover { text-decoration: underline; }
+        details.toggle .body {
+            font-size: 14px;
+            color: #333;
+            background: #f6f6f6;
+            border-left: 3px solid var(--theme-soft);   /* (5) toggle accent — light derivative */
+            padding: 10px 14px;
+            margin-top: 8px;
+        }
+        details.toggle .bibtex {
+            font-family: "SFMono-Regular", Consolas, monospace;
+            white-space: pre-wrap;
+            font-size: 13px;
+        }
+
+        /* ---------- Responsive: stack on narrow screens ---------- */
+        @media (max-width: 700px) {
+            .page { flex-direction: column; gap: 28px; padding: 24px 18px; }
+            .sidebar { flex-basis: auto; }
         }
     </style>
 </head>
 <body>
-    <h1 style="text-align: center;"> Akshat Kumar</h1>
-    <!-- <h2>(Pronounced: /æk.ʃæt kuː.mɑːɹ/)</h2> -->
-    <h2>(he/him/his) </h2>
+    <div class="page">
 
-    <p> I am an Honours Economics student at the Vancouver School of Economics, UBC graduating in May 2026.</p>
-    <p> 
-        I currently work as a Research Assistant for 
-        <a href="https://www.rjuhasz.com/" class="inline-link" target="_blank">Réka Juhász</a> 
-        at the <a href="https://www.industrialpolicygroup.com/" class="inline-link" target="_blank">Industrial Policy Group</a>.</p>
-    <br>
-    <p> Email: akshatk2902[at]gmail[dot]com </p>
-    <br>
-    <div>
-        <a href="docs/resume.pdf" class="nav-link" target="_blank">Resume</a>
-        <a href="https://www.linkedin.com/in/kakshat/" class="nav-link" target="_blank">LinkedIn</a>
-        <a href="https://github.com/akshatk29" class="nav-link" target="_blank">GitHub</a>
+        <!-- ===================== LEFT SIDEBAR ===================== -->
+        <aside class="sidebar">
+            <span class="name">Akshat Kumar</span>
+            <span class="pronouns">(He/Him/His)</span>
+            <!-- Replace src with your photo, e.g. docs/photo.jpg -->
+            <img class="photo" src="docs/headshot.jpg" alt="Your photo">
+            <!-- <p class="affiliation">
+                <a href="#">Department / University</a>
+            </p> -->
+            <div class="contact">
+                <a href="docs/resume.pdf">Curriculum Vitae</a><br>
+                <a href="mailto:akshatk2902@gmail.com">akshatk2902@gmail.com</a><br>
+                <a href="https://www.linkedin.com/in/akshatk29/">LinkedIn</a><br>
+                <a href="https://github.com/akshatk29">GitHub</a><br>
+            </div>
+        </aside>
+
+        <!-- ===================== MAIN COLUMN ===================== -->
+        <main class="main">
+
+            <!-- Pipe-delimited nav
+            <nav class="nav">
+                <a href="index.html">Home</a><span class="sep">|</span>
+                <a href="#">Data &amp; Resources</a><span class="sep">|</span>
+                <a href="#">Teaching</a><span class="sep">|</span>
+                <a href="#">Misc</a>
+            </nav> -->
+
+            <!-- Intro / bio -->
+
+            <p> 
+                I am currently a Predoctoral Research Fellow for <a href="https://www.davideweinstein.com/" class="inline-link"> David E. Weinstein</a> at Columbia University. 
+                I received a Bachelor's of Arts in Honours Economics from the Vancouver School of Economics, University of British Columbia, in May 2026. 
+                At UBC, I had the privilege of working for <a href="https://www.rjuhasz.com/" class="inline-link">Réka Juhász</a> 
+                at the <a href="https://www.industrialpolicygroup.com/" class="inline-link">Industrial Policy Group</a>.
+            </p>
+            <p>
+                I am serving as the Co-Editor-in-Chief of the <a href="https://www.ionajournal.ca/" class="inline-link">
+                IONA Journal of Economics </a>at UBC for the 2025-26 academic year along with <a href="https://www.linkedin.com/in/luigi-vicencio/" class="inline-link">Luigi Vicencio</a>.
+            </p>
+
+
+            <!-- ===================== RESEARCH ===================== -->
+            <h2>Research</h2>
+
+            <div class="pub">
+                <span class="title">"Importing Talent? Evidence from the Immigration-Owned Businesses in the U.S."</span>
+                <span class="authors">(Undergraduate Thesis)</span>
+                <div class="links">
+                    <a href="docs/research/ImmigrationAndEntrepreneurship.pdf">Draft</a>
+                    <a href="https://github.com/akshatk29/ImmigrationAndEntrepreneurship">Code</a>
+                    <a href="docs/research/ImmigrationAndEntrepreneurship_slides.pdf">Slides</a>
+                </div>
+                <details class="toggle">
+                    <summary>Abstract</summary>
+                    <div class="body">
+                        <p>This paper studies how immigrants differ from natives in entrepreneurial talent and how immigration affects business dynamism in the United States. I develop a span-of-control model with talent heterogeneity across nativity groups, pre-entry talent uncertainty, and capital constraints, which helps identify the shape of underlying managerial talent. Using microdata from the 2007 Survey of Business Owners, I find that immigrants are positively selected on managerial talent at the margin, with fewer low-talent entrants than natives. I use an instrumental variable approach to show that a 1% increase in immigration to a US county raises average wages by 0.08%, firm size by 0.1%, and raises both entry and exit rates over a five-year period. I interpret these findings with my model framework and show that the immigrants arriving in the US from 1975 to 2010 were positively selected on managerial talent relative to the existing native population.</p>
+                        <p class="meta"><strong>Keywords:</strong> migration, entrepreneurship, theoretical model, dynamism.</p>
+                        <p class="meta"><strong>JEL Codes:</strong> D21, J24, J61, L11, L26</p>                    </div>
+                </details>
+            </div>
+
+
+
+        </main>
     </div>
 </body>
 </html>
